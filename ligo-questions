@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body { font-family: sans-serif; padding: 20px; background: var(--tg-theme-bg-color); color: var(--tg-theme-text-color); }
+        input, textarea { width: 100%; margin: 10px 0; padding: 12px; border-radius: 8px; border: 1px solid #ccc; box-sizing: border-box; font-size: 16px; }
+        button { width: 100%; padding: 15px; background: var(--tg-theme-button-color); color: var(--tg-theme-button-text-color); border: none; border-radius: 8px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <h3>Отправить запрос</h3>
+    <input type="text" id="name" placeholder="Ваше имя">
+    <textarea id="issue" placeholder="Опишите ваш вопрос..." rows="5"></textarea>
+    <button id="send_btn">Отправить в группу</button>
+
+    <script>
+        let tg = window.Telegram.WebApp;
+        tg.expand();
+
+        document.getElementById("send_btn").onclick = () => {
+            let name = document.getElementById("name").value;
+            let issue = document.getElementById("issue").value;
+
+            if (name.length < 2 || issue.length < 5) {
+                alert("Пожалуйста, заполните все поля");
+                return;
+            }
+
+            let data = { name: name, issue: issue };
+            tg.sendData(JSON.stringify(data)); 
+            tg.close();
+        };
+    </script>
+</body>
+</html>
